@@ -1,0 +1,93 @@
+/* Minimal prose styling for the day-notes editor (Tiptap/ProseMirror). */
+
+.arc-notes .tiptap {
+  outline: none;
+  min-height: 100%;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: hsl(var(--foreground));
+}
+
+.arc-notes .tiptap p {
+  margin: 0 0 0.6em;
+}
+
+.arc-notes .tiptap h1,
+.arc-notes .tiptap h2,
+.arc-notes .tiptap h3 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.1em 0 0.4em;
+}
+.arc-notes .tiptap h1 {
+  font-size: 1.5em;
+}
+.arc-notes .tiptap h2 {
+  font-size: 1.25em;
+}
+.arc-notes .tiptap h3 {
+  font-size: 1.1em;
+}
+
+.arc-notes .tiptap ul,
+.arc-notes .tiptap ol {
+  padding-left: 1.4em;
+  margin: 0 0 0.6em;
+}
+.arc-notes .tiptap li p {
+  margin: 0;
+}
+
+.arc-notes .tiptap blockquote {
+  border-left: 3px solid hsl(var(--border));
+  padding-left: 0.9em;
+  margin: 0 0 0.6em;
+  color: hsl(var(--muted-foreground));
+}
+
+.arc-notes .tiptap code {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+.arc-notes .tiptap pre {
+  background: hsl(var(--muted));
+  border-radius: 6px;
+  padding: 0.7em 0.9em;
+  overflow-x: auto;
+  margin: 0 0 0.6em;
+}
+.arc-notes .tiptap pre code {
+  background: none;
+  padding: 0;
+}
+
+.arc-notes .tiptap a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.arc-notes .tiptap img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 0.4em 0;
+  display: block;
+}
+
+.arc-notes .tiptap hr {
+  border: none;
+  border-top: 1px solid hsl(var(--border));
+  margin: 1em 0;
+}
+
+.arc-notes .tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: hsl(var(--muted-foreground));
+  opacity: 0.7;
+  pointer-events: none;
+}

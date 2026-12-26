@@ -1,0 +1,141 @@
+/*
+ * Heavy restyle of FullCalendar so it reads as part of Arc, not a
+ * third-party widget dropped into the page. Scoped under .arc-calendar.
+ */
+
+.arc-calendar {
+  --fc-border-color: hsl(var(--border));
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: hsl(var(--muted));
+  --fc-today-bg-color: hsl(var(--primary) / 0.05);
+  --fc-now-indicator-color: hsl(var(--destructive));
+  height: 100%;
+  font-family: inherit;
+}
+
+.arc-calendar .fc {
+  height: 100%;
+}
+
+.arc-calendar .fc-theme-standard td,
+.arc-calendar .fc-theme-standard th {
+  border-color: hsl(var(--border));
+}
+
+.arc-calendar .fc-col-header-cell {
+  padding: 8px 0;
+  border-bottom-width: 1px;
+}
+
+.arc-calendar .fc-col-header-cell-cushion {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: hsl(var(--muted-foreground));
+  padding: 2px 4px;
+}
+
+.arc-calendar .fc-timegrid-axis-cushion,
+.arc-calendar .fc-timegrid-slot-label-cushion {
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+}
+
+.arc-calendar .fc-timegrid-slot {
+  height: 2.4em;
+}
+
+.arc-calendar .fc-timegrid-slot-minor {
+  border-top-style: dotted;
+}
+
+.arc-calendar .fc-day-today {
+  background: hsl(var(--primary) / 0.04) !important;
+}
+
+.arc-calendar .fc-timegrid-now-indicator-line {
+  border-color: hsl(var(--destructive));
+}
+.arc-calendar .fc-timegrid-now-indicator-arrow {
+  border-color: hsl(var(--destructive));
+  background: hsl(var(--destructive));
+  border-radius: 999px;
+  width: 6px;
+  height: 6px;
+}
+
+.arc-calendar .fc-event {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.arc-calendar .fc-daygrid-event {
+  margin-bottom: 2px;
+}
+
+.arc-calendar .fc-timegrid-event-harness > .fc-timegrid-event {
+  box-shadow: none;
+}
+
+.arc-calendar .fc-scrollgrid {
+  border-radius: 0;
+}
+
+.arc-calendar .fc-timegrid-col.fc-day-today {
+  background: hsl(var(--primary) / 0.035);
+}
+
+.arc-calendar .fc-highlight {
+  background: hsl(var(--primary) / 0.12);
+}
+
+.arc-calendar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.arc-calendar .fc-license-message {
+  display: none;
+}
+
+.arc-event-card {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  cursor: pointer;
+  border-left: 2.5px solid var(--evt-color);
+  background: color-mix(in srgb, var(--evt-color) 14%, transparent);
+  transition: filter 0.1s ease;
+}
+.arc-event-card:hover {
+  filter: brightness(0.97);
+}
+:root[data-theme="dark"] .arc-event-card:hover,
+:root:not([data-theme="light"]) .arc-event-card:hover {
+  filter: brightness(1.15);
+}
+
+.arc-event-card.is-allday,
+.arc-event-card.is-month {
+  border-left-width: 0;
+  background: color-mix(in srgb, var(--evt-color) 20%, transparent);
+  padding: 1px 6px;
+}
+
+.arc-event-card .evt-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arc-event-card .evt-time {
+  opacity: 0.75;
+  font-size: 10.5px;
+}

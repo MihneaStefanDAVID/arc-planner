@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 15% 15%;
+
+    --primary: 222 47% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 16% 96%;
+    --secondary-foreground: 222 15% 20%;
+
+    --muted: 220 16% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 220 16% 93%;
+    --accent-foreground: 222 15% 20%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 45% 40%;
+    --warning: 32 90% 50%;
+
+    --border: 220 14% 91%;
+    --input: 220 14% 91%;
+    --ring: 222 47% 40%;
+
+    --radius: 0.5rem;
+
+    /* Muted category palette — used by events. Kept restrained on purpose. */
+    --cat-blue: 212 60% 52%;
+    --cat-green: 152 35% 42%;
+    --cat-orange: 28 75% 52%;
+    --cat-purple: 262 35% 55%;
+    --cat-red: 4 62% 55%;
+    --cat-teal: 182 40% 40%;
+    --cat-yellow: 42 70% 50%;
+    --cat-gray: 220 9% 50%;
+
+    --fc-now-indicator: 4 62% 55%;
+  }
+
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --background: 222 20% 10%;
+      --foreground: 220 20% 92%;
+
+      --card: 222 18% 12%;
+      --card-foreground: 220 20% 92%;
+
+      --popover: 222 18% 12%;
+      --popover-foreground: 220 20% 92%;
+
+      --primary: 212 70% 68%;
+      --primary-foreground: 222 30% 12%;
+
+      --secondary: 222 14% 17%;
+      --secondary-foreground: 220 20% 90%;
+
+      --muted: 222 14% 17%;
+      --muted-foreground: 220 10% 62%;
+
+      --accent: 222 14% 19%;
+      --accent-foreground: 220 20% 92%;
+
+      --destructive: 0 62% 58%;
+      --destructive-foreground: 0 0% 100%;
+
+      --success: 142 35% 52%;
+      --warning: 32 80% 58%;
+
+      --border: 222 12% 22%;
+      --input: 222 12% 22%;
+      --ring: 212 70% 68%;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --background: 222 20% 10%;
+    --foreground: 220 20% 92%;
+
+    --card: 222 18% 12%;
+    --card-foreground: 220 20% 92%;
+
+    --popover: 222 18% 12%;
+    --popover-foreground: 220 20% 92%;
+
+    --primary: 212 70% 68%;
+    --primary-foreground: 222 30% 12%;
+
+    --secondary: 222 14% 17%;
+    --secondary-foreground: 220 20% 90%;
+
+    --muted: 222 14% 17%;
+    --muted-foreground: 220 10% 62%;
+
+    --accent: 222 14% 19%;
+    --accent-foreground: 220 20% 92%;
+
+    --destructive: 0 62% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 35% 52%;
+    --warning: 32 80% 58%;
+
+    --border: 222 12% 22%;
+    --input: 222 12% 22%;
+    --ring: 212 70% 68%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+
+  /* Slim, unobtrusive scrollbars everywhere */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.25);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+    background-clip: padding-box;
+  }
+
+  /* Disable native drag ghost image flicker + text selection during app dnd */
+  .dnd-active,
+  .dnd-active * {
+    user-select: none !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
